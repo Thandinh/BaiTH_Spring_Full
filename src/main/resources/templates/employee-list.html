@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách nhân viên</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <h1 class="page-title">Danh sách nhân viên (List – POJO Binding)</h1>
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Họ và tên</th>
+      <th>Lương</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="emp : ${employees}">
+      <td th:text="${emp.id}"></td>
+      <td th:text="${emp.name}"></td>
+      <td th:text="${#numbers.formatDecimal(emp.salary,0,'COMMA',0,'POINT')} + ' VND'"></td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>
