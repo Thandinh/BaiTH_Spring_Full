@@ -11,25 +11,17 @@ import java.util.List;
 @Controller
 public class EmployeeController {
 
-    // Hiển thị 1 nhân viên
-    @GetMapping("/employee")
-    public String employee(Model model) {
-        Employee emp = new Employee(1L, "Nguyễn Văn A", 12000000.0);
-        model.addAttribute("employee", emp);
-        return "employee";
-    }
-
-    // Thử thách: danh sách 5 nhân viên
     @GetMapping("/employees")
-    public String employees(Model model) {
-        List<Employee> list = List.of(
-                new Employee(1L, "Nguyễn Văn A", 12000000.0),
-                new Employee(2L, "Trần Thị B", 15000000.0),
-                new Employee(3L, "Lê Văn C", 10000000.0),
-                new Employee(4L, "Phạm Thị D", 18000000.0),
-                new Employee(5L, "Hoàng Văn E", 22000000.0)
-        );
-        model.addAttribute("employees", list);
-        return "employee-list";
+    public String listEmployees(Model model) {
+
+        List<Employee> employees = new ArrayList<>();
+        employees.add(new Employee(1, "Nguyễn Văn A", 900));
+        employees.add(new Employee(2, "Trần Thị B", 1500));
+        employees.add(new Employee(3, "Lê Văn C", 1200));
+        employees.add(new Employee(4, "Phạm Thị D", 800));
+
+        model.addAttribute("employees", employees);
+
+        return "list-employees";
     }
 }
