@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Kết quả</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container result">
+  <h2>Thông tin nhân viên</h2>
+
+  <p><strong>Họ tên:</strong> <span th:text="${employee.name}"></span></p>
+  <p><strong>Giới tính:</strong> <span th:text="${employee.gender}"></span></p>
+  <p><strong>Phòng ban:</strong> <span th:text="${employee.department}"></span></p>
+
+  <p><strong>Kỹ năng:</strong></p>
+  <ul>
+    <li th:each="skill : ${employee.skills}" th:text="${skill}"></li>
+  </ul>
+</div>
+
+</body>
+</html>

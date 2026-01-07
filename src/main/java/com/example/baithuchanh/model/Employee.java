@@ -1,27 +1,14 @@
 package com.example.baithuchanh.model;
 
+import java.util.List;
+
 public class Employee {
-    private int id;
     private String name;
-    private double salary;
+    private String gender;
+    private String department;
+    private List<String> skills;
 
-    public Employee() {
-    }
-
-    public Employee(int id, String name, double salary) {
-        this.id = id;
-        this.name = name;
-        this.salary = salary;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
+    // Getter & Setter
     public String getName() {
         return name;
     }
@@ -30,11 +17,27 @@ public class Employee {
         this.name = name;
     }
 
-    public double getSalary() {
-        return salary;
+    public String getGender() {
+        return gender;
     }
 
-    public void setSalary(double salary) {
-        this.salary = salary;
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 }

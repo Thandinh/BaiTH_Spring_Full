@@ -1,8 +1,4 @@
 spring:
   application:
     name: baithuchanh
-  mvc:
-    view:
-      prefix: /WEB-INF/views/
-      suffix: .jsp
 
