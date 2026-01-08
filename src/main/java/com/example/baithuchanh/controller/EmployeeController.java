@@ -1,33 +1,52 @@
 package com.example.baithuchanh.controller;
 
-import com.example.baithuchanh.model.Employee;
-import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.baithuchanh.entity.Employee;
+import com.example.baithuchanh.service.EmployeeService;
 
 @Controller
+@RequestMapping("/employees")
 public class EmployeeController {
 
-    @GetMapping("/employee/form")
+    @Autowired
+    private EmployeeService service;
+
+    // 1. Hiển thị danh sách
+    @GetMapping
+    public String list(Model model) {
+        model.addAttribute("employees", service.findAll());
+        return "employees";
+    }
+
+    // 2. Mở form thêm
+    @GetMapping("/new")
     public String showForm(Model model) {
         model.addAttribute("employee", new Employee());
         return "employee-form";
     }
 
-    @PostMapping("/employee/save")
-    public String saveEmployee(
-            @Valid Employee employee,
-            BindingResult result,
-            Model model) {
+    // 3. Lưu (Add + Edit)
+    @PostMapping("/save")
+    public String save(@ModelAttribute Employee employee) {
+        service.save(employee);
+        return "redirect:/employees";
+    }
 
-        if (result.hasErrors()) {
-            return "employee-form";
-        }
+    // 4. Edit
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        model.addAttribute("employee", service.findById(id));
+        return "employee-form";
+    }
 
-        model.addAttribute("employee", employee);
-        return "employee-success";
+    // 5. Delete
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        service.deleteById(id);
+        return "redirect:/employees";
     }
 }
