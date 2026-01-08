@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-  <title>Kết quả</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<head th:replace="~{_layout :: head}"></head>
 <body>
+<div th:replace="~{_layout :: header}"></div>
 
-<div class="container result">
-  <h2>Thông tin nhân viên</h2>
+<main>
+  <h2>Kết quả đăng ký</h2>
+  <p><strong>Họ tên:</strong> <span th:text="${emp.name}"></span></p>
+  <p><strong>Giới tính:</strong> <span th:text="${emp.gender}"></span></p>
+  <p><strong>Phòng ban:</strong> <span th:text="${emp.department}"></span></p>
+  <p><strong>Kỹ năng:</strong>
+    <span th:each="skill, iter : ${emp.skills}">
+                <span th:text="${skill}"></span><span th:if="${!iter.last}">, </span>
+            </span>
+  </p>
+  <a th:href="@{/employee/add}">Quay lại form</a>
+</main>
 
-  <p><strong>Họ tên:</strong> <span th:text="${employee.name}"></span></p>
-  <p><strong>Giới tính:</strong> <span th:text="${employee.gender}"></span></p>
-  <p><strong>Phòng ban:</strong> <span th:text="${employee.department}"></span></p>
-
-  <p><strong>Kỹ năng:</strong></p>
-  <ul>
-    <li th:each="skill : ${employee.skills}" th:text="${skill}"></li>
-  </ul>
-</div>
-
+<div th:replace="~{_layout :: footer}"></div>
 </body>
 </html>

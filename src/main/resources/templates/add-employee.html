@@ -1,52 +1,43 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-  <title>Thêm nhân viên</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<head th:replace="~{_layout :: head}"></head>
 <body>
+<div th:replace="~{_layout :: header}"></div>
 
-<div class="container">
-  <h2>Đăng ký nhân viên</h2>
-
-  <form th:action="@{/employee/result}" th:object="${employee}" method="post">
-
-    <div class="form-group">
-      <label>Họ tên</label>
-      <input type="text" th:field="*{name}" required>
+<main>
+  <h2>Thêm nhân viên mới</h2>
+  <form th:action="@{/employee/save}" th:object="${employee}" method="post">
+    <div>
+      <label>Họ tên:</label>
+      <input type="text" th:field="*{name}" />
     </div>
 
-    <div class="form-group">
-      <label>Giới tính</label>
-      <div class="options">
-        <input type="radio" th:field="*{gender}" value="Nam"> Nam
-        <input type="radio" th:field="*{gender}" value="Nữ"> Nữ
-      </div>
+    <div>
+      <label>Giới tính:</label>
+      <input type="radio" th:field="*{gender}" value="Nam" /> Nam
+      <input type="radio" th:field="*{gender}" value="Nữ" /> Nữ
     </div>
 
-    <div class="form-group">
-      <label>Phòng ban</label>
+    <div>
+      <label>Phòng ban:</label>
       <select th:field="*{department}">
         <option th:each="dept : ${departments}"
                 th:value="${dept.key}"
-                th:text="${dept.value}">
-        </option>
+                th:text="${dept.value}"></option>
       </select>
     </div>
 
-    <div class="form-group">
-      <label>Kỹ năng</label>
-      <div class="options">
-        <input type="checkbox" th:field="*{skills}" value="Java"> Java
-        <input type="checkbox" th:field="*{skills}" value="C#"> C#
-        <input type="checkbox" th:field="*{skills}" value="Python"> Python
-      </div>
+    <div>
+      <label>Kỹ năng:</label>
+      <input type="checkbox" th:field="*{skills}" value="Java" /> Java
+      <input type="checkbox" th:field="*{skills}" value="C#" /> C#
+      <input type="checkbox" th:field="*{skills}" value="Python" /> Python
     </div>
 
-    <button type="submit">Gửi đăng ký</button>
-
+    <button type="submit">Lưu thông tin</button>
   </form>
-</div>
+</main>
 
+<div th:replace="~{_layout :: footer}"></div>
 </body>
 </html>

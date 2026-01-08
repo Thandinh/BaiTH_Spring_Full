@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head}"></head>
+<body>
+<div th:replace="~{_layout :: header}"></div>
+
+<main>
+  <h2>Danh sách nhân viên</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>Họ tên</th>
+      <th>Lương</th>
+      <th>Xếp loại</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}" th:classappend="${emp.salary > 1000} ? 'high-salary' : ''">
+      <td th:text="${emp.name}">Tên</td>
+      <td th:text="${emp.salary + '$'}">Lương</td>
+      <td>
+        <span th:if="${emp.salary > 1000}">Giỏi</span>
+        <span th:unless="${emp.salary > 1000}">Khá</span>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>

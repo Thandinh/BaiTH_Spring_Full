@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Quản lý Nhân viên</title>
+    <style>
+        .high-salary { color: red; font-weight: bold; }
+        header, footer { background: #f4f4f4; padding: 10px; text-align: center; }
+        nav a { margin: 0 15px; text-decoration: none; color: blue; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<header th:fragment="header">
+    <h1>HỆ THỐNG QUẢN LÝ NHÂN VIÊN</h1>
+    <nav>
+        <a th:href="@{/employee/list}">Danh sách</a>
+        <a th:href="@{/employee/add}">Thêm mới</a>
+    </nav>
+</header>
+
+<div th:fragment="content">
+</div>
+
+<footer th:fragment="footer">
+    <p>&copy; 2026 - Bài thực hành 6</p>
+</footer>
+</body>
+</html>
