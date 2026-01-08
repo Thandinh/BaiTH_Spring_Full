@@ -1,30 +1,44 @@
 package com.example.baithuchanh.model;
 
-import java.util.List;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class Employee {
+
+    @NotBlank(message = "Tên không được để trống")
+    @Size(min = 5, message = "Tên phải có ít nhất 5 ký tự")
     private String name;
-    private String gender;
-    private String department;
-    private List<String> skills;
+
+    @Min(value = 100, message = "Lương tối thiểu là 100")
     private double salary;
 
-    // Constructors
-    public Employee() {}
-    public Employee(String name, double salary) {
+    @Email(message = "Email không đúng định dạng")
+    private String email;
+
+    // Getter & Setter
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
         this.name = name;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public void setSalary(double salary) {
         this.salary = salary;
     }
 
-    // Getters và Setters (Bắt buộc phải có để Thymeleaf đọc được dữ liệu)
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public String getGender() { return gender; }
-    public void setGender(String gender) { this.gender = gender; }
-    public String getDepartment() { return department; }
-    public void setDepartment(String department) { this.department = department; }
-    public List<String> getSkills() { return skills; }
-    public void setSkills(List<String> skills) { this.skills = skills; }
-    public double getSalary() { return salary; }
-    public void setSalary(double salary) { this.salary = salary; }
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
